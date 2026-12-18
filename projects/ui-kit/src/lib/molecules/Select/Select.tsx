@@ -164,6 +164,8 @@ function MultiSelect({ items, value, defaultValue = [], onValueChange, placehold
         <Popover.Trigger
           className={cx('cu-control cu-select', `cu-control--${size}`, invalid && 'cu-control--error', disabled && 'cu-control--disabled')}
           disabled={disabled}
+          // Named by its label, not by the options it shows, like a native select.
+          role="combobox"
           aria-haspopup="listbox"
           aria-label={props['aria-label']}
           {...control}

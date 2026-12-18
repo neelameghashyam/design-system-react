@@ -30,6 +30,8 @@ export default defineConfig({
       include: ['src/lib/**'],
       exclude: ['**/*.stories.tsx', '**/*.spec.tsx', '**/index.ts'],
       reporter: ['text-summary', 'html'],
+      // A little under what the tests reach, so a change that drops coverage fails.
+      thresholds: { statements: 90, branches: 82, functions: 86, lines: 92 },
       reportsDirectory: resolve(here, '../../dist/coverage'),
     },
     projects: [
