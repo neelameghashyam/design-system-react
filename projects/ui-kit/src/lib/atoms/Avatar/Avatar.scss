@@ -1,0 +1,21 @@
+.cu-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  &--sm { width: 1.75rem; height: 1.75rem; font-size: var(--font-size-xs); }
+  &--md { width: 2.5rem; height: 2.5rem; font-size: var(--font-size-sm); }
+  &--lg { width: 3.5rem; height: 3.5rem; font-size: var(--font-size-md); }
+  &--xl { width: 5rem; height: 5rem; font-size: var(--font-size-xl); }
+}
+
+.cu-avatar__fallback { display: inline-flex; }

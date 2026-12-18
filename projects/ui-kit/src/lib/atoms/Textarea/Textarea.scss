@@ -1,0 +1,11 @@
+.cu-textarea.cu-control {
+  display: block;
+  min-height: 0;
+  padding-block: var(--space-2);
+  outline: none;
+  resize: vertical;
+
+  &::placeholder { color: var(--color-text-muted); opacity: 1; }
+}
+
+.cu-textarea--autoresize.cu-control { resize: none; }
