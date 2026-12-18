@@ -1,0 +1,84 @@
+name: Release
+
+# Publishes when projects/ui-kit/package.json has a version that has no tag yet. Merging
+# without a version change publishes nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Find a new version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: version
+        name: Compare the version with the tags
+        run: |
+          version=$(node -p "require('./projects/ui-kit/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" = "0.0.0" ] || git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "v$version is out already, or nothing to publish."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is new."
+          fi
+
+  publish:
+    name: Check and publish v${{ needs.version.outputs.version }}
+    needs: version
+    if: needs.version.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@neelameghashyam'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install test browser
+        run: pnpm --filter @neelameghashyam/ui-kit-react exec playwright install --with-deps chromium-headless-shell
+
+      - name: Run all checks
+        run: pnpm check
+
+      - name: Publish to GitHub Packages
+        working-directory: projects/ui-kit
+        # A version with a hyphen, such as 1.0.0-beta.1, is a pre-release.
+        run: npm publish --tag "$(case "$VERSION" in *-*) echo next ;; *) echo latest ;; esac)"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and write the release notes
+        run: |
+          node tools/changelog.mjs notes "$VERSION" > notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md \
+            $(case "$VERSION" in *-*) echo --prerelease ;; esac)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

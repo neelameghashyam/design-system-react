@@ -16,5 +16,7 @@ export default defineConfig({
       { find: /^@neelameghashyam\/ui-kit-react$/, replacement: resolve(here, '../ui-kit/src/index.ts') },
     ],
   },
+  // Relative, so the site works under any path, such as /playground/ on GitHub Pages.
+  base: './',
   build: { outDir: resolve(here, '../../dist/playground'), emptyOutDir: true },
 });
