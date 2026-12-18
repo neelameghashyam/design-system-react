@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint and types
+    name: Lint, types, tests in Chromium, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,8 +30,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
+      - name: Install test browser
+        run: pnpm --filter @neelameghashyam/ui-kit-react exec playwright install --with-deps chromium-headless-shell
 
-      - name: Types
-        run: pnpm typecheck
+      - name: Run all checks
+        run: pnpm check
+
+      - name: Build Storybook
+        run: pnpm build:storybook
+
+      - name: Build the playground
+        run: pnpm build:playground
