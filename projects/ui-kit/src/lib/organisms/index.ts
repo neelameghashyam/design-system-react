@@ -1,7 +1,13 @@
+export * from './CommandPalette/CommandPalette';
 export * from './DataTable/DataTable';
 export * from './DescriptionList/DescriptionList';
 export * from './EmptyState/EmptyState';
+export * from './Footer/Footer';
 export * from './Form/Form';
+export * from './Header/Header';
+export * from './NavigationMenu/NavigationMenu';
+export * from './Sidebar/Sidebar';
 export * from './Timeline/Timeline';
 export { toast, useToast, type Toast, type ToastAction, type ToastOptions } from './Toaster/toast';
 export * from './Toaster/Toaster';
+export * from './Tree/Tree';

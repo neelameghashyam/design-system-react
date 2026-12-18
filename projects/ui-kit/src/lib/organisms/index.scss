@@ -1,7 +1,13 @@
 // Styles of the organisms.
+@use './CommandPalette/CommandPalette';
 @use './DataTable/DataTable';
 @use './DescriptionList/DescriptionList';
 @use './EmptyState/EmptyState';
+@use './Footer/Footer';
 @use './Form/Form';
+@use './Header/Header';
+@use './NavigationMenu/NavigationMenu';
+@use './Sidebar/Sidebar';
 @use './Timeline/Timeline';
 @use './Toaster/Toaster';
+@use './Tree/Tree';
