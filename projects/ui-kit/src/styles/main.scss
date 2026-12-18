@@ -1,5 +1,38 @@
-// The kit's stylesheet: tokens, shared parts and every component, in the CSS layer `ui-kit`.
+// The kit's stylesheet: tokens, shared parts and every component. The build puts it all
+// in the CSS layer `ui-kit`, so an app's own CSS wins without `!important`.
+@use './tokens';
+@use './control';
+@use './menu';
+@use './disclosure';
+@use './nav';
 @use '../lib/atoms';
 @use '../lib/molecules';
 @use '../lib/organisms';
 @use '../lib/templates';
+// Last, so the system colours of high-contrast mode win over the components.
+@use './forced-colors';
+
+// Base styles apply to the library's own elements only, never to the host page.
+// `:where` keeps specificity at zero so any component rule overrides them.
+:where([class^='cu-'], [class*=' cu-']) {
+  &,
+  &::before,
+  &::after {
+    box-sizing: border-box;
+  }
+
+  font-family: var(--font-family-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([class^='cu-'], [class*=' cu-']) {
+    &,
+    &::before,
+    &::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

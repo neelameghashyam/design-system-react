@@ -9,6 +9,9 @@ import './styles/main.scss';
 // Set-up
 export * from './lib/provider';
 
+// Hooks
+export * from './lib/hooks';
+
 // Shared types
 export type { Align, IconProps, IconSource, Side, Size, Status } from './lib/internal/types';
 

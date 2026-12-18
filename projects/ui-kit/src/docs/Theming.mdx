@@ -1,0 +1,128 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started/Theming" />
+
+# Theming
+
+All colours, spacing, corners and text sizes are CSS variables. The page
+**Design System / Tokens** shows every one of them.
+
+## Your brand
+
+Set `--color-primary` after importing the styles. Its shade for hovering and text
+(`-dark`), its tint for backgrounds (`-light`) and the focus ring follow it. Set both
+themes, because a `:root` override also applies in dark mode:
+
+```css
+:root {
+  --color-primary: #5b3fd6;
+  --radius-md: 4px;
+}
+
+[data-theme='dark'] {
+  --color-primary: #b3a1ff;
+}
+```
+
+Set them on `:root` and `[data-theme='dark']`, not on an element inside the page: the
+shades are worked out where `--color-primary` is set.
+
+To fine-tune, set the others yourself too:
+
+```css
+:root {
+  --color-primary-dark: #4329a8;
+  --color-primary-light: #ece8fb;
+}
+```
+
+`-dark` is the shade for hovering and for text on a tint, and `-light` is the tint. In
+the dark theme that means `-dark` is the brighter of the two.
+
+Check that text still has enough contrast: 4.5:1 for `--color-primary-dark` on
+`--color-primary-light`, and for `--color-on-solid` on `--color-primary`. A very light
+brand colour, such as yellow, needs `--color-on-solid` set to a dark colour.
+
+## Sizes
+
+Sizes are in `rem`, so the whole kit grows with the reader's font size. To make it
+denser or roomier everywhere, change the spacing and control heights, or set the font
+size of the page.
+
+## Dark theme
+
+```tsx
+<CoreUiProvider theme="dark">…</CoreUiProvider>
+```
+
+To switch at runtime, use `useTheme`, which follows the attribute however it changes:
+
+```tsx
+import { Button, useTheme } from '@neelameghashyam/ui-kit-react';
+
+function ThemeSwitch() {
+  const [theme, setTheme] = useTheme();
+  return <Button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Switch theme</Button>;
+}
+```
+
+Leave `theme` off the provider when you switch this way, or keep both in the same state.
+
+To follow the system setting:
+
+```ts
+const dark = window.matchMedia('(prefers-color-scheme: dark)');
+const apply = () => (document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light');
+dark.addEventListener('change', apply);
+apply();
+```
+
+## The page itself
+
+The kit only styles its own components. To make the page match, add:
+
+```css
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+```
+
+## Overriding a component
+
+All of the kit's CSS is in the CSS layer `ui-kit`. CSS outside any layer always wins over
+a layer, so your own rules override the kit however specific they are, without
+`!important`:
+
+```css
+.cu-button {
+  border-radius: 0;
+}
+```
+
+That includes styles for whole elements, such as `h3 { margin-top: 2rem }` or a CSS
+reset, which would also reach inside the components. Put those in a layer of their own,
+declared before the kit's, so the kit wins over them:
+
+```css
+/* First in your main stylesheet, before any other CSS. */
+@layer reset, base, ui-kit;
+
+@layer reset {
+  /* your reset */
+}
+
+@layer base {
+  h3 { margin-top: 2rem; }
+}
+```
+
+Tailwind CSS 4 already puts its reset in a layer. With Tailwind 3, wrap `@tailwind base`
+in `@layer base { … }`.
+
+## Stacking order
+
+Dialogs, menus, messages and tooltips use `--z-modal`, `--z-dropdown`, `--z-toast` and
+`--z-tooltip`. Change them when they have to sit above or below something of your own.
