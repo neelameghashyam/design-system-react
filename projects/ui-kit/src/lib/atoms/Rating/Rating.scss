@@ -1,0 +1,76 @@
+@use '../../../styles/mixins' as *;
+
+.cu-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  // Bigger stars than icons next to text, so they are easy to press.
+  &--sm { --star: 1rem; }
+  &--md { --star: 1.375rem; }
+  &--lg { --star: 1.875rem; }
+  &--disabled { opacity: 0.5; }
+}
+
+.cu-rating__star {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+
+  .cu-rating--readonly &,
+  .cu-rating--disabled & { cursor: default; }
+
+  // Invisible, but over the star, so touch readers and tests find it there.
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  input:focus-visible + .cu-rating__icon {
+    @include focus-ring;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.cu-rating__icon {
+  width: var(--star);
+  height: var(--star);
+  color: var(--color-border-strong);
+  transition: color var(--duration-fast) ease;
+
+  // Amber alone is too light on white to see; the darker outline gives it contrast.
+  &--on {
+    color: var(--color-warning-dark);
+    fill: var(--color-warning);
+  }
+}
+
+// While the mouse is over a star, the stars up to it light up, to show what a press chooses.
+.cu-rating:not(.cu-rating--disabled, .cu-rating--readonly):has(.cu-rating__star:hover) {
+  .cu-rating__icon {
+    color: var(--color-warning-dark);
+    fill: var(--color-warning);
+  }
+
+  .cu-rating__star:hover ~ .cu-rating__star .cu-rating__icon {
+    color: var(--color-border-strong);
+    fill: none;
+  }
+}
+
+// The filled part of a read-only star, from the start of the reading direction.
+.cu-rating__fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 var(--fill) 0 0);
+
+  &:dir(rtl) { clip-path: inset(0 0 0 var(--fill)); }
+}
+
+@media (forced-colors: active) {
+  .cu-rating__icon { color: CanvasText; }
+  .cu-rating__icon--on { color: Highlight; fill: Highlight; }
+}
