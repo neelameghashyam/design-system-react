@@ -1,0 +1,15 @@
+.cu-select { cursor: pointer; }
+
+.cu-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &--empty { color: var(--color-text-muted); }
+}
+
+.cu-select__content { min-width: var(--radix-select-trigger-width, var(--radix-popover-trigger-width)); }
+.cu-select__option:focus-visible { background: var(--color-primary-light); color: var(--color-primary-dark); }
+.cu-menu__icon { vertical-align: -4px; margin-inline-end: var(--space-2); }

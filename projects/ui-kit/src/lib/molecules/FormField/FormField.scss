@@ -1,0 +1,30 @@
+.cu-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: var(--form-field-max-width);
+
+  &--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    max-width: none;
+
+    .cu-form-field__heading,
+    .cu-form-field__control { flex: 1; }
+  }
+}
+
+.cu-form-field__heading,
+.cu-form-field__control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.cu-form-field__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
