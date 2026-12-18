@@ -1,0 +1,24 @@
+.cu-divider {
+  flex-shrink: 0;
+  background: var(--color-border);
+
+  &--horizontal { width: 100%; height: 1px; margin: var(--space-4) 0; }
+  &--vertical { width: 1px; align-self: stretch; margin: 0 var(--space-4); }
+}
+
+.cu-divider-labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+}

@@ -1,0 +1,17 @@
+@use '../../../styles/mixins' as *;
+
+.cu-link {
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  text-underline-offset: 2px;
+
+  &:hover { color: var(--color-primary-dark); }
+  &:focus-visible { @include focus-ring; }
+
+  &--underline-always { text-decoration: underline; }
+  &--underline-hover { text-decoration: none; }
+  &--underline-hover:hover { text-decoration: underline; }
+  &--underline-none { text-decoration: none; }
+
+  &[aria-disabled='true'] { color: var(--color-text-muted); cursor: not-allowed; text-decoration: none; }
+}
