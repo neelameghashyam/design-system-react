@@ -1,0 +1,20 @@
+.cu-accordion { color: var(--color-text); }
+.cu-accordion__item { border-bottom: 1px solid var(--color-border); }
+.cu-accordion__heading { margin: 0; }
+
+.cu-accordion__content {
+  overflow: hidden;
+
+  &[data-state='open'] { animation: cu-accordion-in var(--duration-slow) var(--ease-standard); }
+  &[data-state='closed'] { animation: cu-accordion-out var(--duration-base) var(--ease-standard); }
+}
+
+.cu-accordion__body {
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+@keyframes cu-accordion-in { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes cu-accordion-out { from { height: var(--radix-accordion-content-height); } to { height: 0; } }

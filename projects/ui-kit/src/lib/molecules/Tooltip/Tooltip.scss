@@ -1,0 +1,12 @@
+.cu-tooltip {
+  z-index: var(--z-tooltip);
+  max-width: 17.5rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-base);
+  animation: cu-fade-in var(--duration-fast) var(--ease-standard);
+}
