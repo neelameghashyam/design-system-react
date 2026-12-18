@@ -16,7 +16,7 @@
     "test:unit": "pnpm test --project unit",
     "test:browser": "pnpm test --project browser",
     "test:coverage": "pnpm test --coverage",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint . --max-warnings 0 && node tools/check-styles.mjs",
     "typecheck": "tsc -p projects/ui-kit && tsc -p projects/playground",
     "generate": "node tools/generate.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build"
