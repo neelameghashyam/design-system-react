@@ -1,0 +1,51 @@
+.cu-dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.cu-dashboard__top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+
+  &--menu-only { display: none; }
+
+  // This bar already has a line and stays in place.
+  .cu-header { position: static; border-bottom: none; }
+}
+
+.cu-dashboard__header { flex: 1; min-width: 0; }
+.cu-dashboard__menu { display: none; }
+.cu-dashboard__body { display: flex; flex: 1; align-items: stretch; }
+
+.cu-dashboard__sidebar {
+  position: sticky;
+  top: var(--cu-dashboard-top);
+  flex-shrink: 0;
+  align-self: flex-start;
+  height: calc(100vh - var(--cu-dashboard-top));
+}
+
+.cu-dashboard__page { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.cu-dashboard__content { display: flex; flex: 1; gap: var(--space-5); padding: var(--space-5); }
+.cu-dashboard__main { flex: 1; min-width: 0; outline: none; }
+.cu-dashboard__aside { flex: 0 0 17.5rem; }
+
+// A Sidebar without its own frame, because the menu has one.
+.cu-dashboard__drawer .cu-sidebar { width: auto; height: auto; padding: 0; border: none; background: none; }
+.cu-dashboard__drawer .cu-sidebar__toggle { display: none; }
+
+@media (width <= 48rem) {
+  .cu-dashboard__top--menu-only { display: flex; padding-block: var(--space-2); }
+  .cu-dashboard__menu { display: inline-flex; width: var(--control-height-md); height: var(--control-height-md); margin-inline-start: var(--space-2); }
+  .cu-dashboard__sidebar { display: none; }
+  .cu-dashboard__content { flex-direction: column; padding: var(--space-4); }
+  .cu-dashboard__aside { flex: none; }
+}

@@ -1,0 +1,18 @@
+.cu-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-height: 100vh;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.cu-auth__brand { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); }
+.cu-auth__main { width: 100%; max-width: 25rem; outline: none; }
+.cu-auth__title { margin: 0; font-size: var(--font-size-lg); line-height: var(--line-height-tight); }
+.cu-auth__description { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.cu-auth__content:not(:first-child) { margin-top: var(--space-5); }
+.cu-auth__footer { color: var(--color-text-muted); font-size: var(--font-size-sm); }

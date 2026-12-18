@@ -55,3 +55,20 @@
 
   [aria-expanded='true'] > & { transform: rotate(180deg); }
 }
+
+// The first link of AuthLayout and DashboardLayout.
+.cu-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-solid);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+
+  &:not(:focus) { transform: translateY(-200%); }
+}

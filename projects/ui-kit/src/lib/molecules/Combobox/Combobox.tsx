@@ -9,10 +9,12 @@ import { cx } from '../../internal/cx';
 import { useField } from '../../internal/field';
 import { FieldError } from '../../internal/FieldError';
 import { flatten, toGroups, type OptionItem, type Options } from '../../internal/options';
+import { useRemote, type Loader } from '../../internal/remote';
+import { normalize } from '../../internal/text';
 import type { IconSource, Size } from '../../internal/types';
 
 /** Fetches options for what was typed. Calls wait until typing pauses, and a newer one aborts the one before. */
-export type OptionsLoader = (search: string, signal: AbortSignal) => Promise<Options>;
+export type OptionsLoader = Loader<Options>;
 
 interface ComboboxBaseProps {
   items?: Options;
@@ -59,11 +61,6 @@ export interface MultipleComboboxProps extends ComboboxBaseProps {
 }
 
 export type ComboboxProps = SingleComboboxProps | MultipleComboboxProps;
-
-const DEBOUNCE = 250;
-
-/** Lower case without accents, so "Zurich" finds "Zürich". */
-const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 const toArray = (value: string | string[] | null | undefined) => (Array.isArray(value) ? value : value ? [value] : []);
 
@@ -116,35 +113,12 @@ export function Combobox(props: ComboboxProps) {
   const query = (search ?? '').trim();
 
   // Remote options ---------------------------------------------------------------
-  const [remote, setRemote] = useState<{ results: Options; fetching: boolean; failed: boolean }>({ results: [], fetching: false, failed: false });
   const [known, setKnown] = useState(() => new Map<string, OptionItem>());
-  const loader = useRef(loadItems);
-  useEffect(() => {
-    loader.current = loadItems;
-  });
   const remoteMode = !!loadItems;
-  useEffect(() => {
-    if (!remoteMode || !open) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      setRemote((previous) => ({ ...previous, fetching: true, failed: false }));
-      loader.current?.(query, controller.signal).then(
-        (results) => {
-          if (controller.signal.aborted) return;
-          setRemote({ results, fetching: false, failed: false });
-          setKnown((previous) => new Map([...previous, ...flatten(results).map((item) => [item.value, item] as const)]));
-        },
-        () => !controller.signal.aborted && setRemote({ results: [], fetching: false, failed: true })
-      );
-    }, DEBOUNCE);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [remoteMode, open, query]);
+  const remote = useRemote(loadItems, open, query);
 
   // Options ----------------------------------------------------------------------
-  const source = remoteMode ? remote.results : items;
+  const source = remoteMode ? (remote.results ?? []) : items;
   const wanted = remoteMode ? '' : normalize(query);
   const groups = toGroups(source)
     .map((group) => ({ ...group, items: wanted ? group.items.filter((item) => normalize(item.label).includes(wanted)) : group.items }))
