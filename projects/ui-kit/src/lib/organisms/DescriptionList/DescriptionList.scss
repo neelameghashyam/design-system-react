@@ -1,0 +1,29 @@
+.cu-description-list {
+  display: grid;
+  column-gap: var(--space-6);
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+
+  // Back to one column when there is no room for two.
+  &--columns-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16.25rem, 40%)), 1fr)); }
+
+  dt {
+    flex: 0 0 35%;
+    color: var(--color-text-muted);
+  }
+
+  &--vertical dt { flex: none; }
+
+  dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+}
+
+.cu-description-list__item {
+  display: flex;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+
+  .cu-description-list--vertical > & { flex-direction: column; }
+}

@@ -7,6 +7,7 @@ export * from './CheckboxGroup/CheckboxGroup';
 export * from './Collapsible/Collapsible';
 export * from './Combobox/Combobox';
 export * from './ConfirmDialog/ConfirmDialog';
+export * from './ConfirmDialog/useConfirm';
 export * from './ContextMenu/ContextMenu';
 export * from './DatePicker/DatePicker';
 export * from './Drawer/Drawer';

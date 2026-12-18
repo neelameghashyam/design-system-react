@@ -1,0 +1,13 @@
+.cu-form__fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  > * { width: 100%; }
+  > .cu-button:not(.cu-button--block) { width: auto; }
+}

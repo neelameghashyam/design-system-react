@@ -1,0 +1,48 @@
+.cu-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.cu-timeline__item {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+
+  // The line to the next item.
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 1.75rem 0;
+    inset-inline-start: 0.8125rem;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  &:last-child { padding-bottom: 0; }
+}
+
+.cu-timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+
+  &--neutral { background: var(--color-surface); color: var(--color-text-muted); box-shadow: inset 0 0 0 2px var(--color-border); }
+  &--info { background: var(--color-info-light); color: var(--color-info-dark); }
+  &--success { background: var(--color-success-light); color: var(--color-success-dark); }
+  &--warning { background: var(--color-warning-light); color: var(--color-warning-dark); }
+  &--danger { background: var(--color-danger-light); color: var(--color-danger-dark); }
+}
+
+.cu-timeline__content { flex: 1; min-width: 0; padding-top: 3px; }
+.cu-timeline__title { margin: 0; font-weight: var(--font-weight-medium); }
+.cu-timeline__time { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.cu-timeline__description { margin-top: var(--space-1); color: var(--color-text-muted); }
