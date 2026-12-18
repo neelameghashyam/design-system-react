@@ -19,7 +19,7 @@ Findings come from the source, not only the README.
 | Package manager | npm workspaces, `package-lock.json`, Node ≥ 22.19, `.nvmrc` = 24 | pnpm workspaces (asked for) |
 | Package | `@neelameghashyam/ui-kit`, ESM only, `exports` for `.` and `./styles` (`dist/index.css`), published to GitHub Packages, `sideEffects: ["*.css","*.scss"]` | Same shape |
 | Headless layer | `reka-ui` (the Vue port of Radix) | `radix-ui`, the original |
-| Components | 22 atoms, 29 molecules, 13 organisms, 3 templates, plus `useToast` and `useConfirm` | All of them (checklist in §7) |
+| Components | 22 atoms, 30 molecules, 12 organisms, 3 templates, plus `useToast` and `useConfirm` | All of them (checklist in §7) |
 | Layer rule | ESLint `no-restricted-imports`: a layer imports only from its own layer or lower ones, never from the barrel | Same rule |
 | Styling | Global BEM classes with a `cu-` prefix (`cu-button--primary`), SCSS, all values from CSS custom properties in `_tokens.scss`. Shared partials: `_control`, `_menu`, `_disclosure`, `_nav`, `_forced-colors`, `_mixins` | Same classes, same tokens |
 | Cascade | A PostCSS plugin (`tools/css-layer.mjs`) wraps every style in `@layer ui-kit`, so an app's unlayered CSS always wins without `!important` | Same plugin |
@@ -84,7 +84,7 @@ design-system-react/
 │   │   │   │   ├── molecules/
 │   │   │   │   ├── organisms/
 │   │   │   │   ├── templates/
-│   │   │   │   ├── hooks/        # useToast, useConfirm, useControllableState
+│   │   │   │   ├── hooks/        # useTheme, useControllableState
 │   │   │   │   ├── provider/     # CoreUiProvider, messages, theme
 │   │   │   │   └── internal/     # not exported: types, warn, ids, field context, menu/option types
 │   │   │   ├── styles/       # _tokens.scss, _mixins.scss, _control.scss, _menu.scss, _forced-colors.scss, main.scss
@@ -263,35 +263,59 @@ Every step is a branch and a pull request; CI must pass before merging.
 
 ## 7. Component migration checklist
 
-Legend: Radix = primitive it builds on; "own" = implemented in the kit.
+Legend: Radix = primitive it builds on; "own" = implemented in the kit; "native" = a native
+HTML control styled by the kit. All done in 0.1.0.
 
 **Atoms (22)**
-- [ ] Avatar (Radix Avatar) · [ ] Badge · [ ] Button (Slot for `asChild`) · [ ] Card
-- [ ] Checkbox (Radix Checkbox) · [ ] Chip · [ ] Container · [ ] Divider (Radix Separator)
-- [ ] Icon (lucide-react) · [ ] Input · [ ] Kbd · [ ] Label (Radix Label) · [ ] Link
-- [ ] Progress (Radix Progress) · [ ] Rating (own, radio group pattern) · [ ] Skeleton
-- [ ] Slider (Radix Slider) · [ ] Spinner · [ ] Switch (Radix Switch) · [ ] Textarea
-- [ ] Toggle (Radix Toggle) · [ ] VisuallyHidden (Radix VisuallyHidden)
+- [x] Avatar (Radix Avatar) · [x] Badge · [x] Button (Slot for `asChild`) · [x] Card
+- [x] Checkbox (native) · [x] Chip · [x] Container · [x] Divider (Radix Separator)
+- [x] Icon (lucide-react) · [x] Input · [x] Kbd · [x] Label (Radix Label) · [x] Link
+- [x] Progress (own) · [x] Rating (own, radio group pattern) · [x] Skeleton
+- [x] Slider (native range) · [x] Spinner · [x] Switch (native checkbox, switch role) · [x] Textarea
+- [x] Toggle (Radix Toggle) · [x] VisuallyHidden (own)
 
-**Molecules (29)**
-- [ ] Accordion (Radix) · [ ] Alert · [ ] AvatarGroup · [ ] Breadcrumb (+ DropdownMenu for collapsed items)
-- [ ] Calendar (own, grid pattern) · [ ] CheckboxGroup · [ ] Collapsible (Radix) · [ ] Combobox (own, Popover)
-- [ ] ConfirmDialog (Radix AlertDialog) · [ ] ContextMenu (Radix) · [ ] DatePicker (Popover + Calendar)
-- [ ] Drawer (Radix Dialog) · [ ] DropdownMenu (Radix) · [ ] FieldGroup · [ ] FileUpload (own)
-- [ ] FormField · [ ] InputNumber (own, spinbutton) · [ ] InputPassword · [ ] InputTags (own)
-- [ ] Modal (Radix Dialog) · [ ] Pagination · [ ] PinInput (own) · [ ] Popover (Radix)
-- [ ] RadioGroup (Radix) · [ ] SearchInput · [ ] Select (Radix Select; `multiple` via Popover listbox)
-- [ ] Stepper · [ ] Tabs (Radix) · [ ] Tooltip (Radix) · [ ] User
+**Molecules (30)**
+- [x] Accordion (Radix) · [x] Alert · [x] AvatarGroup · [x] Breadcrumb (+ DropdownMenu for collapsed items)
+- [x] Calendar (own, grid pattern) · [x] CheckboxGroup · [x] Collapsible (Radix) · [x] Combobox (own, Popover)
+- [x] ConfirmDialog (Radix AlertDialog) · [x] ContextMenu (Radix) · [x] DatePicker (Popover + Calendar)
+- [x] Drawer (Radix Dialog) · [x] DropdownMenu (Radix) · [x] FieldGroup · [x] FileUpload (own)
+- [x] FormField · [x] InputNumber (own, spinbutton) · [x] InputPassword · [x] InputTags (own)
+- [x] Modal (Radix Dialog) · [x] Pagination · [x] PinInput (own) · [x] Popover (Radix)
+- [x] RadioGroup (Radix) · [x] SearchInput · [x] Select (Radix Select; `multiple` via Popover listbox)
+- [x] Stepper · [x] Tabs (Radix) · [x] Tooltip (Radix) · [x] User
 
-**Organisms (13)**
-- [ ] CommandPalette (Dialog + own listbox) · [ ] DataTable · [ ] DescriptionList · [ ] EmptyState
-- [ ] Footer · [ ] Form · [ ] Header · [ ] NavigationMenu · [ ] Sidebar · [ ] Timeline
-- [ ] Toaster (Radix Toast) · [ ] Tree (own, tree pattern)
+**Organisms (12)**
+- [x] CommandPalette (Dialog + own listbox) · [x] DataTable · [x] DescriptionList · [x] EmptyState
+- [x] Footer · [x] Form · [x] Header · [x] NavigationMenu · [x] Sidebar · [x] Timeline
+- [x] Toaster (Radix Toast) · [x] Tree (own, tree pattern)
 
 **Templates (3)**
-- [ ] AuthLayout · [ ] DashboardLayout · [ ] PageLayout
+- [x] AuthLayout · [x] DashboardLayout · [x] PageLayout
 
-**Hooks:** [ ] useToast · [ ] useConfirm · [ ] useTheme
+**Hooks:** [x] useToast (with `toast` for code outside components) · [x] useConfirm · [x] useTheme
+
+### Changes from the plan during implementation
+
+- **Counts.** The Vue kit has 30 molecules and 12 organisms; the plan's 29 and 13 were
+  miscounted. All of them are ported.
+- **Native controls.** Checkbox, Switch and Slider are native inputs instead of Radix
+  primitives. They take part in forms, `FormData` and browser validation without hidden
+  inputs, and stay small. Progress and VisuallyHidden are a few lines of the kit's own.
+- **Option values are strings.** Select, Combobox, RadioGroup, CheckboxGroup and Tree take
+  string values only, like native form controls, so values survive `FormData` unchanged.
+- **Where hooks live.** `useToast` sits with the Toaster (organisms) and `useConfirm` with
+  ConfirmDialog (molecules), next to what they render; `hooks/` has `useTheme` and the
+  internal `useControllableState`. `useConfirm` returns `[confirm, dialogElement]`.
+- **Form values.** `Form` reads values with `FormData` (dots nest, repeated names make
+  arrays) instead of binding a state object, so controlled and uncontrolled fields both work.
+- **Active links.** Without a router dependency, NavigationMenu, Header and Sidebar mark the
+  current page from a `currentPath` prop, or an item's `active`.
+- **Size budgets** use `.size-limit.json` with a small script of the kit's own
+  (`tools/size.mjs`, built on Vite and zlib) instead of the `size-limit` package, to avoid
+  more dependencies.
+- **Package check** installs the tarball with npm rather than pnpm, which also proves that
+  the package works outside the workspace's package manager.
+- **Not yet:** the API report with `api-extractor` and screenshot tests stay in "Later" (§9).
 
 ## 8. Testing and publishing strategy
 
@@ -303,7 +327,7 @@ Legend: Radix = primitive it builds on; "own" = implemented in the kit.
    flows for overlays, menus and composite widgets; forced colours; a phone viewport.
 4. *Package:* `check-package` installs the tarball in a fresh Vite + React app, type-checks
    with `skipLibCheck: false`, builds it, and renders a page with `react-dom/server`.
-5. *Size:* `size-limit` budgets for "Button only", "a simple form", "everything", and the CSS.
+5. *Size:* `.size-limit.json` budgets (`tools/size.mjs`) for "Button only", "a simple form", "everything", and the CSS.
 
 Coverage thresholds sit just under the current numbers and only go up.
 
@@ -335,8 +359,8 @@ import '@neelameghashyam/ui-kit-react/styles';
 |---|---|---|
 | M1 Foundation | Phases 1–3 | Tokens, provider, build, tests and Storybook run in CI |
 | M2 Atoms | Phase 4 | 22 atoms with stories and tests |
-| M3 Molecules | Phase 5 | 29 molecules |
-| M4 Organisms | Phase 6 | 13 organisms, 3 templates, hooks |
+| M3 Molecules | Phase 5 | 30 molecules |
+| M4 Organisms | Phase 6 | 12 organisms, 3 templates, hooks |
 | M5 Quality | Phase 7 | axe sweep, browser tests, playground |
 | M6 0.1.0 | Phase 8 | First published version, Storybook on Pages |
 | Later | — | Screenshot tests with CI-made baselines, API report with `api-extractor`, codemods for breaking changes |

@@ -1,0 +1,6 @@
+[
+  { "name": "Button only", "path": "projects/ui-kit/dist/index.js", "import": "{ Button, CoreUiProvider }", "limit": "5 kB" },
+  { "name": "A simple form", "path": "projects/ui-kit/dist/index.js", "import": "{ Form, FormField, Select, Checkbox, Button, CoreUiProvider }", "limit": "46 kB" },
+  { "name": "Everything", "path": "projects/ui-kit/dist/index.js", "import": "*", "limit": "94 kB" },
+  { "name": "Styles", "path": "projects/ui-kit/dist/index.css", "limit": "12.5 kB" }
+]

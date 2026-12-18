@@ -8,6 +8,7 @@ together in real pages. It is published as `@neelameghashyam/ui-kit-react` on **
 - **How it is built and why:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 - **How to work on it:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **What changed in each version:** [the changelog](projects/ui-kit/CHANGELOG.md)
+- **Storybook:** https://neelameghashyam.github.io/design-system-react/ · **Playground:** https://neelameghashyam.github.io/design-system-react/playground/
 
 ## Structure
 
@@ -22,7 +23,7 @@ design-system-react/
 │   │       │   ├── molecules/   # atoms that work together: FormField, Select, Modal…
 │   │       │   ├── organisms/   # complete parts of a page: Form, DataTable, Header…
 │   │       │   ├── templates/   # page frames: DashboardLayout, PageLayout, AuthLayout
-│   │       │   ├── hooks/       # useToast, useConfirm, useTheme
+│   │       │   ├── hooks/       # useTheme (useToast and useConfirm sit with their components)
 │   │       │   ├── provider/    # CoreUiProvider: theme, locale, messages, link component
 │   │       │   └── internal/    # shared code that isn't exported
 │   │       ├── docs/            # guides and the tokens page in Storybook
