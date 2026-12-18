@@ -42,7 +42,7 @@ const meta = {
         />
       </PageLayout>
     ),
-    aside: <Card title="Tips">Press Ctrl+K to search anything.</Card>,
+    aside: <Card title="Tips" headingLevel={2}>Press Ctrl+K to search anything.</Card>,
   },
 } satisfies Meta<typeof DashboardLayout>;
 

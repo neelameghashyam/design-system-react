@@ -1,0 +1,96 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started/Forms" />
+
+# Forms
+
+A form is a `Form` with `FormField`s in it. Each field needs only a `name`: the form reads
+the values from the page itself, so fields can be controlled by your state or not.
+
+```tsx
+import { Button, Form, FormField, InputPassword, Select } from '@neelameghashyam/ui-kit-react';
+
+<Form validate={checkSignUp} onSubmit={signUp}>
+  {({ submitting }) => (
+    <>
+      <FormField label="Email" name="email" type="email" required />
+      <FormField label="Password" name="password" hint="8 characters or more." required>
+        <InputPassword autoComplete="new-password" />
+      </FormField>
+      <FormField label="Plan" name="plan">
+        <Select items={plans} />
+      </FormField>
+      <Button type="submit" loading={submitting}>
+        Create account
+      </Button>
+    </>
+  )}
+</Form>;
+```
+
+## What a field does for its control
+
+`FormField` puts a label, a description, a hint and an error around any control of the kit,
+and the control picks up by itself:
+
+- its `id`, so clicking the label focuses it;
+- its `name`, for the form's values;
+- `aria-describedby`, so screen readers read the hint or the error;
+- `aria-invalid` and `aria-required`.
+
+Without children, a `FormField` renders an `Input` and passes it the other props, such as
+`type` and `autoComplete`.
+
+## Checking values
+
+Errors show when the form is submitted, never while someone is still typing. Once an error
+shows, it goes away as soon as the value is fixed, and focus moves to the first field with
+an error.
+
+Pass either or both of these:
+
+- `schema`: any validator that supports [Standard Schema](https://standardschema.dev),
+  such as Zod, Valibot or ArkType. `onSubmit` then gets what the schema returns, such as
+  numbers instead of text. The kit depends on none of them.
+- `validate`: a function that gets the values and returns messages by field name. It may
+  be async.
+
+```tsx
+import { z } from 'zod';
+
+const signUp = z.object({
+  email: z.email('Enter an email address, like name@example.com.'),
+  password: z.string().min(8, 'Use 8 characters or more.'),
+});
+
+<Form schema={signUp} onSubmit={(values) => api.signUp(values)}>…</Form>;
+```
+
+## Values
+
+Values come from `FormData`, so they are text or files. A name that repeats, such as
+checkboxes of a `CheckboxGroup` or the tags of `InputTags`, gives an array, and dots nest:
+`address.city` gives `{ address: { city } }`.
+
+## Errors from a server
+
+`onSubmit` gets helpers as its second argument. `setErrors` shows messages by field name,
+for as long as the field keeps its value:
+
+```tsx
+<Form
+  onSubmit={async (values, { setErrors }) => {
+    const result = await api.signUp(values);
+    if (result.errors) setErrors(result.errors);
+  }}
+>
+```
+
+While the promise of `onSubmit` is pending, the form can't be submitted again, and the
+`submitting` it passes to a function child is true, for the button's `loading`.
+
+## Fields that belong together
+
+- `FieldGroup` joins a control and a button into one shape, such as a search field with its button.
+- `CheckboxGroup` and `RadioGroup` are one field: give the `FormField` the name.
+- `DatePicker` with `range` sends `name-start` and `name-end`.
