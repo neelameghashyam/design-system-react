@@ -1,0 +1,11 @@
+.cu-collapsible { color: var(--color-text); }
+
+.cu-collapsible__content {
+  overflow: hidden;
+
+  &[data-state='open'] { animation: cu-collapsible-in var(--duration-slow) var(--ease-standard); }
+  &[data-state='closed'] { animation: cu-collapsible-out var(--duration-base) var(--ease-standard); }
+}
+
+@keyframes cu-collapsible-in { from { height: 0; } to { height: var(--radix-collapsible-content-height); } }
+@keyframes cu-collapsible-out { from { height: var(--radix-collapsible-content-height); } to { height: 0; } }

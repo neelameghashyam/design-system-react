@@ -1,0 +1,26 @@
+.cu-modal-overlay {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.cu-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  max-height: 85vh;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+
+  &--sm { max-width: 22.5rem; }
+  &--lg { max-width: 45rem; }
+  &--full { max-width: none; height: 100%; max-height: none; }
+
+  &[data-state='open'] { animation: cu-modal-in var(--duration-slow) var(--ease-standard); }
+}
+
+@keyframes cu-modal-in { from { transform: translateY(0.5rem) scale(0.98); } }
