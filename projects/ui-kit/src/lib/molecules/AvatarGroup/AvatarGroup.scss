@@ -1,0 +1,33 @@
+.cu-avatar-group {
+  --cu-avatar-group-size: 2.5rem;
+
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--sm { --cu-avatar-group-size: 1.75rem; }
+  &--lg { --cu-avatar-group-size: 3.5rem; }
+
+  li {
+    display: flex;
+    border-radius: 50%;
+    // Looks like a gap where avatars overlap.
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+
+  li + li { margin-inline-start: calc(var(--cu-avatar-group-size) * -0.2); }
+}
+
+.cu-avatar-group__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cu-avatar-group-size);
+  height: var(--cu-avatar-group-size);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
