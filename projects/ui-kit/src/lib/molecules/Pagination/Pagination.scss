@@ -1,0 +1,14 @@
+.cu-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+}
+
+// Grows for long numbers instead of cutting them off.
+.cu-button.cu-pagination__page { aspect-ratio: auto; min-width: var(--control-height-sm); padding-inline: var(--space-1); }
+.cu-pagination__gap { display: inline-block; min-width: var(--control-height-sm); text-align: center; }

@@ -1,0 +1,67 @@
+@use '../../../styles/mixins' as *;
+
+.cu-calendar {
+  display: inline-block;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.cu-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.cu-calendar__heading { font-weight: var(--font-weight-medium); }
+.cu-calendar__months { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.cu-calendar__grid { border-collapse: collapse; }
+
+.cu-calendar__weekday {
+  width: 2.25rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: normal;
+}
+
+.cu-calendar__cell { padding: 1px 0; }
+
+.cu-calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover { background: var(--color-surface); }
+  &[aria-current='date'] { font-weight: var(--font-weight-bold); text-decoration: underline; text-underline-offset: 3px; }
+
+  .cu-calendar--range &--selected {
+    border-radius: 0;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+
+  .cu-calendar--single &--selected,
+  .cu-calendar--range &--edge {
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-solid);
+  }
+
+  &[aria-disabled='true'],
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  &:focus-visible { @include focus-ring; }
+}
