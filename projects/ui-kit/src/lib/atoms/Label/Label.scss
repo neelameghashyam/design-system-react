@@ -1,0 +1,8 @@
+.cu-label {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+}
+
+.cu-label__required { color: var(--color-danger); }

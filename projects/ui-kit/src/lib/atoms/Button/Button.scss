@@ -1,0 +1,67 @@
+@use '../../../styles/mixins' as *;
+
+.cu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-md);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    opacity var(--duration-base) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &--sm { min-height: var(--control-height-sm); padding: var(--space-1) var(--space-3); font-size: var(--font-size-xs); }
+  &--lg { min-height: var(--control-height-lg); padding: var(--space-2) var(--space-5); font-size: var(--font-size-md); }
+
+  &--block { display: flex; width: 100%; }
+  &--square { aspect-ratio: 1; padding: 0; }
+
+  &--primary { background: var(--color-primary); color: var(--color-on-solid); }
+  &--secondary { background: var(--color-secondary); color: var(--color-on-solid); }
+  &--danger { background: var(--color-danger); color: var(--color-on-solid); }
+  &--outline { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+  &--soft { background: var(--color-primary-light); color: var(--color-primary-dark); }
+  &--ghost { background: transparent; color: var(--color-primary); }
+
+  &--link {
+    min-height: 1.5rem;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-primary);
+    text-underline-offset: 2px;
+  }
+
+  &--inactive { opacity: 0.5; cursor: not-allowed; }
+
+  &:hover:not(.cu-button--inactive) {
+    &.cu-button--primary { background: var(--color-primary-dark); }
+    &.cu-button--secondary,
+    &.cu-button--danger { filter: brightness(0.9); }
+    &.cu-button--outline { background: var(--color-primary-light); color: var(--color-primary-dark); }
+    &.cu-button--soft { filter: brightness(0.96); }
+    &.cu-button--ghost { background: var(--color-surface); }
+    &.cu-button--link { text-decoration: underline; }
+  }
+}
+
+// The spinner's grey track is hard to tell from its arc on a filled button.
+.cu-button .cu-button__spinner {
+  border-bottom-color: transparent;
+  border-left-color: transparent; // physical on purpose: the arc spins
+}
