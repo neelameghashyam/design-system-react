@@ -1,0 +1,8 @@
+.cu-search {
+  max-width: 20rem;
+
+  .cu-control { border-radius: var(--radius-pill); }
+
+  // The kit draws its own clear button.
+  input::-webkit-search-cancel-button { appearance: none; }
+}
