@@ -1,0 +1,67 @@
+@use '../../../styles/mixins' as *;
+
+.cu-toaster {
+  position: fixed;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(23.75rem, 100vw);
+  max-height: 100vh;
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  list-style: none;
+  outline: none;
+
+  &:empty { pointer-events: none; }
+
+  &--top-start,
+  &--top-center,
+  &--top-end { top: 0; }
+  &--bottom-start,
+  &--bottom-center,
+  &--bottom-end { bottom: 0; }
+
+  &--top-start,
+  &--bottom-start { inset-inline-start: 0; }
+  &--top-center,
+  &--bottom-center { left: 50%; transform: translateX(-50%); } // physical on purpose: centred either way
+  &--top-end,
+  &--bottom-end { inset-inline-end: 0; }
+}
+
+.cu-toast {
+  --cu-toast-accent: var(--color-text-muted);
+
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--cu-toast-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  animation: cu-toast-in var(--duration-slow) var(--ease-standard);
+
+  &--info { --cu-toast-accent: var(--color-info); }
+  &--success { --cu-toast-accent: var(--color-success); }
+  &--warning { --cu-toast-accent: var(--color-warning); }
+  &--danger { --cu-toast-accent: var(--color-danger); }
+
+  &[data-swipe='move'] { transform: translateX(var(--radix-toast-swipe-move-x)); }
+  &[data-swipe='end'] { animation: cu-toast-out var(--duration-base) var(--ease-standard) forwards; }
+  &:focus-visible { @include focus-ring; }
+}
+
+.cu-toast__icon { margin-top: 2px; color: var(--cu-toast-accent); }
+.cu-toast__content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cu-toast__title { font-weight: var(--font-weight-medium); }
+.cu-toast__description { color: var(--color-text-muted); }
+.cu-toast__action { margin-top: var(--space-1); }
+
+@keyframes cu-toast-in { from { opacity: 0; transform: translateY(0.5rem); } }
+@keyframes cu-toast-out { to { opacity: 0; transform: translateX(var(--radix-toast-swipe-end-x)); } }
