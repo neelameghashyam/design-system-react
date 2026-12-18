@@ -1,4 +1,7 @@
 import js from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
+import reactHooks from 'eslint-plugin-react-hooks';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -29,9 +32,11 @@ const layerRules = LAYERS.map((layer, index) => ({
 }));
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/storybook-static/**', 'coverage/**', 'plan/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '**/storybook-static/**', 'coverage/**', 'plan/**', '!projects/ui-kit/.storybook'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  reactHooks.configs.flat['recommended-latest'],
+  jsxA11y.flatConfigs.recommended,
   {
     languageOptions: { globals: globals.browser },
     rules: {
@@ -39,5 +44,7 @@ export default tseslint.config(
     },
   },
   { files: ['tools/**', '*.mjs', '**/*.config.ts', '**/.storybook/main.ts'], languageOptions: { globals: globals.node } },
+  // Story mistakes, such as a story without a name or a wrong import.
+  ...storybook.configs['flat/recommended'],
   ...layerRules
 );

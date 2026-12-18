@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font-family: var(--font-family-base, system-ui, sans-serif);
+  color: var(--color-text, #1a1e21);
+  background: var(--color-bg, #ffffff);
+}
+
+.playground {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}

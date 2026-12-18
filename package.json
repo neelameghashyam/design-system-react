@@ -7,13 +7,27 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "storybook": "pnpm --filter @neelameghashyam/ui-kit-react storybook",
+    "build": "pnpm --filter @neelameghashyam/ui-kit-react build",
+    "build:storybook": "pnpm --filter @neelameghashyam/ui-kit-react build:storybook",
+    "build:playground": "pnpm --filter playground build",
+    "test": "pnpm --filter @neelameghashyam/ui-kit-react test",
+    "test:unit": "pnpm test --project unit",
+    "test:browser": "pnpm test --project browser",
+    "test:coverage": "pnpm test --coverage",
     "lint": "eslint . --max-warnings 0",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p projects/ui-kit && tsc -p projects/playground",
+    "generate": "node tools/generate.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@types/node": "^24.0.0",
     "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-storybook": "11.0.7",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"

@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting Started/Introduction" />
+
+# Core UI for React
+
+A React component library with the same tokens, look and accessibility standards as the
+Vue kit. Components are grouped the way they are built:
+
+- **Atoms**: the smallest parts, such as Button, Input and Badge.
+- **Molecules**: atoms that work together, such as FormField, Select and Modal.
+- **Organisms**: complete parts of a page, such as Form, DataTable and Header.
+- **Templates**: page frames, such as DashboardLayout.
+
+## Install
+
+```bash
+# .npmrc
+@neelameghashyam:registry=https://npm.pkg.github.com
+
+pnpm add @neelameghashyam/ui-kit-react
+```
+
+```tsx
+import { Button, CoreUiProvider } from '@neelameghashyam/ui-kit-react';
+import '@neelameghashyam/ui-kit-react/styles';
+
+export function App() {
+  return (
+    <CoreUiProvider theme="light">
+      <Button>Save</Button>
+    </CoreUiProvider>
+  );
+}
+```
+
+## Translations and links
+
+`CoreUiProvider` takes `locale`, `messages` for every built-in text, `dir` for right-to-left
+pages, and `linkComponent` so every link of the kit goes through your router:
+
+```tsx
+import { Link as RouterLink } from 'react-router';
+
+const AppLink: LinkComponent = ({ href, ...props }) => <RouterLink to={href} {...props} />;
+
+<CoreUiProvider locale="de-DE" messages={{ close: 'Schließen' }} linkComponent={AppLink}>
+```
