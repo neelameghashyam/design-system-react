@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@neelameghashyam/ui-kit-react": "workspace:*",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -16,7 +16,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "sass": "^2.1.0",
-    "vite": "^8.4.4"
+    "sass": "^2.3.0",
+    "vite": "^8.4.5"
   }
 }
