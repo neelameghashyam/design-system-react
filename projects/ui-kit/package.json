@@ -46,20 +46,20 @@
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.94.0",
-    "radix-ui": "^1.9.1"
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.1"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "11.0.7",
-    "@storybook/addon-docs": "11.0.7",
-    "@storybook/react-vite": "11.0.7",
+    "@storybook/addon-a11y": "11.1.2",
+    "@storybook/addon-docs": "11.1.2",
+    "@storybook/react-vite": "11.1.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
@@ -67,9 +67,9 @@
     "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sass": "^2.1.0",
-    "storybook": "11.0.7",
-    "vite": "^8.4.4",
+    "sass": "^2.3.0",
+    "storybook": "11.1.2",
+    "vite": "^8.4.6",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   }
